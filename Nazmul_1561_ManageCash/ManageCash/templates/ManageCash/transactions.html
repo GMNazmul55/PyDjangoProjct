@@ -1,0 +1,196 @@
+
+{% extends 'ManageCash/base.html' %}
+{% block content %}
+
+<div class="py-6">
+
+  <!-- Page Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+    <div>
+      <p class="text-sm font-semibold text-emerald-600 uppercase tracking-wider mb-2">
+        Financial Overview
+      </p>
+      <h2 class="text-3xl font-bold text-slate-800">All Transactions</h2>
+      <p class="text-slate-500 mt-2">
+        View and manage all your income and expense records.
+      </p>
+    </div>
+
+    <a
+      href="{% url 'dashboard' %}"
+      class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl transition shadow-md"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 19l-7-7 7-7"/>
+      </svg>
+      Back to Dashboard
+    </a>
+  </div>
+
+  <!-- Transaction Table Card -->
+  <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 overflow-hidden">
+
+    <!-- Table Header -->
+    <div class="px-6 py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h3 class="text-lg font-bold text-slate-800">Transaction History</h3>
+        <p class="text-sm text-slate-500 mt-1">Your complete financial activity</p>
+      </div>
+
+      <span class="text-sm text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+        All Records
+      </span>
+    </div>
+
+    <!-- Responsive Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-slate-100">
+
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+              Type
+            </th>
+            <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+              Description
+            </th>
+            <th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">
+              Amount
+            </th>
+            <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">
+              Date
+            </th>
+            <th class="px-6 py-4 text-center text-xs font-bold text-slate-500 uppercase tracking-wider">
+              Actions
+            </th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-slate-100">
+
+          {% for it in items %}
+          <tr class="hover:bg-slate-50/80 transition duration-150">
+
+            <!-- Transaction Type -->
+            <td class="px-6 py-4 whitespace-nowrap">
+              {% if it.type == 'income' %}
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Income
+                </span>
+              {% else %}
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700">
+                  <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                  Expense
+                </span>
+              {% endif %}
+            </td>
+
+            <!-- Description -->
+            <td class="px-6 py-4">
+              <div class="text-sm font-semibold text-slate-800">
+                {% if it.type == 'income' %}
+                  {{ it.source }}
+                  {% if it.description %}
+                    <span class="font-normal text-slate-500"> — {{ it.description }}</span>
+                  {% endif %}
+                {% else %}
+                  {{ it.description }}
+                {% endif %}
+              </div>
+            </td>
+
+            <!-- Amount -->
+            <td class="px-6 py-4 text-right whitespace-nowrap">
+              {% if it.type == 'income' %}
+                <span class="text-sm font-bold text-emerald-600">
+                  + ৳{{ it.amount }}
+                </span>
+              {% else %}
+                <span class="text-sm font-bold text-red-600">
+                  - ৳{{ it.amount }}
+                </span>
+              {% endif %}
+            </td>
+
+            <!-- Date -->
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="text-sm text-slate-600">
+                {{ it.datetime|date:"Y-m-d H:i" }}
+              </span>
+            </td>
+
+            <!-- Actions -->
+            <td class="px-6 py-4 whitespace-nowrap text-center">
+              <div class="flex items-center justify-center gap-3">
+
+                {% if it.type == 'income' %}
+                  <a
+                    href="{% url 'edit_cash' it.id %}"
+                    class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition"
+                  >
+                    Edit
+                  </a>
+
+                  <a
+                    href="{% url 'delete_cash' it.id %}"
+                    class="text-sm font-semibold text-red-600 hover:text-red-800 transition"
+                  >
+                    Delete
+                  </a>
+                {% else %}
+                  <a
+                    href="{% url 'edit_expense' it.id %}"
+                    class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition"
+                  >
+                    Edit
+                  </a>
+
+                  <a
+                    href="{% url 'delete_expense' it.id %}"
+                    class="text-sm font-semibold text-red-600 hover:text-red-800 transition"
+                  >
+                    Delete
+                  </a>
+                {% endif %}
+
+              </div>
+            </td>
+
+          </tr>
+
+          {% empty %}
+          <tr>
+            <td colspan="5" class="px-6 py-16 text-center">
+              <div class="flex flex-col items-center">
+                <div class="w-14 h-14 flex items-center justify-center bg-slate-100 rounded-full mb-4">
+                  <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor"
+                       viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                  </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-700">No Transactions Yet</h3>
+                <p class="text-sm text-slate-400 mt-1">
+                  Your income and expense records will appear here.
+                </p>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Bottom Note -->
+  <p class="text-center text-sm text-slate-400 mt-6">
+    Keep track of your financial activities with ManageCash.
+  </p>
+
+</div>
+
+{% endblock %}

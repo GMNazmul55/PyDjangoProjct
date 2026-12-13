@@ -1,0 +1,109 @@
+
+{% extends 'ManageCash/base.html' %}
+{% block content %}
+
+<div class="max-w-2xl mx-auto px-4 py-8">
+
+  <!-- Page Header -->
+  <div class="mb-6">
+    <p class="text-sm font-semibold text-emerald-600 uppercase tracking-wider mb-2">
+      Account Settings
+    </p>
+    <h2 class="text-3xl font-bold text-slate-800">My Profile</h2>
+    <p class="text-slate-500 mt-2">
+      Manage your personal information and account details.
+    </p>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-100 overflow-hidden">
+
+    <!-- Profile Banner -->
+    <div class="bg-gradient-to-r from-slate-800 to-slate-700 px-6 py-8">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+          {{ user.username|first|upper }}
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold text-white">{{ user.username }}</h3>
+          <p class="text-slate-300 text-sm">ManageCash Account</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Form -->
+    <div class="p-6 sm:p-8">
+
+      <form method="post" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div>
+          <label for="username" class="block text-sm font-semibold text-slate-700 mb-2">
+            Username
+          </label>
+
+          <input
+            type="text"
+            name="username"
+            id="username"
+            value="{{ user.username }}"
+            placeholder="Enter your username"
+            autocomplete="username"
+            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+            required
+          >
+          <p class="text-xs text-slate-400 mt-2">
+            This is the username associated with your account.
+          </p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">
+            Email Address
+          </label>
+
+          <input
+            type="email"
+            name="email"
+            id="email"
+            value="{{ user.email }}"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+          >
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-5 border-t border-slate-100">
+
+          <a
+            href="{% url 'dashboard' %}"
+            class="px-6 py-3 text-center font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition"
+          >
+            Cancel
+          </a>
+
+          <button
+            type="submit"
+            class="px-6 py-3 font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-md shadow-emerald-600/20 transition"
+          >
+            Save Changes
+          </button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom Note -->
+  <p class="text-center text-sm text-slate-400 mt-6">
+    Keep your account information up to date.
+  </p>
+
+</div>
+
+{% endblock %}
